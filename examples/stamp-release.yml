@@ -1,0 +1,14 @@
+# .github/workflows/stamp-release.yml
+name: Timestamp release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kerbiq/stamp-action@v1
+        with:
+          api-key: ${{ secrets.KERBIQ_API_KEY }}

@@ -1,0 +1,46 @@
+name: 'KERBIQ Stamp Release'
+description: 'Timestamp every release on Algorand: hashes each asset and the source archive, one Merkle batch, a .kerbiq.json proof per file.'
+author: 'KERBIQ'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  api-key:
+    description: 'KERBIQ API key (kq_...). Store it as a repository secret. Free key: https://kerbiq.eu/en/api-key/'
+    required: true
+  github-token:
+    description: 'Token used to read the release and upload the proof files. Needs contents: write.'
+    default: ${{ github.token }}
+  tag:
+    description: 'Release tag to stamp. Default: the release of the triggering event, or the pushed tag.'
+    default: ''
+  files:
+    description: 'Optional extra local files to stamp (glob patterns, one per line, relative to the workspace), e.g. dist/*.zip'
+    default: ''
+  release-assets:
+    description: 'Stamp all files attached to the release.'
+    default: 'true'
+  source-archive:
+    description: 'Download the source archive (.tar.gz) of the tag, stamp it and attach that exact file to the release.'
+    default: 'true'
+  upload:
+    description: 'Attach the .kerbiq.json proof files to the release.'
+    default: 'true'
+  release-notes:
+    description: 'Add a short "Timestamped by KERBIQ" section with proof links to the release notes.'
+    default: 'true'
+  api-url:
+    description: 'KERBIQ API base URL.'
+    default: 'https://kerbiq.de/api/v1'
+outputs:
+  txid:
+    description: 'Algorand transaction id of the batch (or of the first already stamped file).'
+  root:
+    description: 'Merkle root anchored in the transaction note (empty if every file was stamped before).'
+  count:
+    description: 'Number of files stamped.'
+  proofs:
+    description: 'JSON array of {name, hash, proof, page} for each file.'
+runs:
+  using: 'node24'
+  main: 'src/index.mjs'
