@@ -1,5 +1,5 @@
 name: 'KERBIQ Stamp Release'
-description: 'Timestamp every release on Algorand: hashes each asset and the source archive, one Merkle batch, a .kerbiq.json proof per file.'
+description: 'Timestamp every release on Algorand: hashes assets and source archive in one Merkle batch, one proof per file.'
 author: 'KERBIQ'
 branding:
   icon: 'check-circle'
